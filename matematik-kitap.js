@@ -2146,6 +2146,18 @@
                 ],
               },
             },
+            {
+              heading: 'Örnek: römorktaki saman balyaları',
+              paragraphs: [
+                'Bir römorka eş küpler şeklindeki saman balyaları yerleştirilmiştir. Saman balyalarının yandan, önden ve üstten görünümleri sahnededir. Buna göre römorkta en az kaç saman balyası olabilir? İşlemlerinizi gösteriniz.',
+                'Üstten görünüm $6 \\cdot 3 = 18$ hücrenin her birinde en az bir balya olduğunu gösterir: $18$ balya. Önden görünümde üç sütunun her biri $4$ kat olmalıdır; bu üç sütun $18$ balyanın üstüne $3 \\cdot 3 = 9$ ek balya ekler. Yandan görünümde $3$ katlı bir kısım için $2$, $2$ katlı bir kısım için $1$ ek balya gerekir.',
+                'Toplam: $18 + 9 + 2 + 1 = 32$. Römorkta en az $32$ saman balyası olabilir. Sahnedeki yerleşim sürgüsü, aynı üç görünüşü veren farklı yerleşimleri gösterir.',
+              ],
+              scene: {
+                type: 'romork-yigin',
+                params: [{ name: 'yerlesim', label: 'Yerleşim', min: 1, max: 3, step: 1, value: 1 }],
+              },
+            },
           ],
           boxes: [
             { title: 'Geçiş', body: 'm³ → dm³ → cm³ her adımda ×1000.' },

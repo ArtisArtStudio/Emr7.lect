@@ -1,7 +1,7 @@
 /* Matematik: GeoGebra köprüsü — yalnız üç boyutlu cisimler.
  *
  * Kural (27 Ekim 2026, 3. sürüm): GeoGebra **sadece 3B cisimlerde** kullanılır:
- *   prizma3b · hacim · birim-donusum · uc-gorunum · acim · kup-net · bilesik-hacim · duzensiz-yigin
+ *   prizma3b · hacim · birim-donusum · uc-gorunum · acim · kup-net · bilesik-hacim · duzensiz-yigin · romork-yigin
  * Diğer sahneler yerel SVG ile çizilir. Gerekçe: 2B sahnelerde
  * yerel çizim daha hızlı, çevrimdışı ve cevap sızdırmıyor; GeoGebra'nın pencere/ölçek
  * davranışı 2B'de ek yük getiriyordu.
@@ -972,30 +972,23 @@
       },
       required: ['taban', 'k1'],
       build(b, v) {
-        const heights = stackHeights(v);
-        const depth = heights.length;
-        const width = heights[0].length;
-        const top = Math.max(1, ...heights.flat());
-        const x0 = -width / 2;
-        const y0 = -depth / 2;
-        const z0 = VIEW_CENTER_Z - top / 2;
-        b.polygon3('taban', [
-          [x0, y0, z0], [x0 + width, y0, z0], [x0 + width, y0 + depth, z0], [x0, y0 + depth, z0],
-        ]);
-        b.color('taban', FACE_COLORS.bottom);
-        b.fill('taban', 0.35);
-        let count = 0;
-        heights.forEach((row, j) => {
-          row.forEach((height, i) => {
-            for (let level = 0; level < height; level += 1) {
-              count += 1;
-              const name = `k${count}`;
-              b.cubeUp(name, x0 + i, y0 + j, z0 + level, 1);
-              b.color(name, cubeTint(i, j, level));
-              b.fill(name, 0.92);
-            }
-          });
-        });
+        buildStack(b, stackHeights(v));
+      },
+    },
+
+    /* Römork yığını: 6 uzunluk × 3 genişlik; katlar yandan görünüme göre 4, 4, 3, 3, 2, 1.
+       Sürgü aynı üç görünüşü veren farklı yerleşimleri gösterir; en az sayı sahnede verilmez. */
+    'romork-yigin': {
+      label: 'Römork yığını (3B)',
+      views: true,
+      split: true,
+      params: [{ name: 'yerlesim', label: 'Yerleşim', min: 1, max: 3, step: 1, value: 1 }],
+      ortho(values) {
+        return stackViewPanels(romorkOf(values && values.yerlesim));
+      },
+      required: ['taban', 'k1'],
+      build(b, v) {
+        buildStack(b, romorkOf(v && v.yerlesim));
       },
     },
 
@@ -1152,6 +1145,44 @@
     const number = Math.round(Number(value));
     if (!Number.isFinite(number)) return min;
     return Math.max(min, Math.min(max, number));
+  }
+
+  /* Düzensiz yığın gövdesi: taban plakası ve her birim küp ayrı nesne. */
+  function buildStack(b, heights) {
+    const depth = heights.length;
+    const width = heights[0].length;
+    const top = Math.max(1, ...heights.flat());
+    const x0 = -width / 2;
+    const y0 = -depth / 2;
+    const z0 = VIEW_CENTER_Z - top / 2;
+    b.polygon3('taban', [
+      [x0, y0, z0], [x0 + width, y0, z0], [x0 + width, y0 + depth, z0], [x0, y0 + depth, z0],
+    ]);
+    b.color('taban', FACE_COLORS.bottom);
+    b.fill('taban', 0.35);
+    let count = 0;
+    heights.forEach((row, j) => {
+      row.forEach((height, i) => {
+        for (let level = 0; level < height; level += 1) {
+          count += 1;
+          const name = `k${count}`;
+          b.cubeUp(name, x0 + i, y0 + j, z0 + level, 1);
+          b.color(name, cubeTint(i, j, level));
+          b.fill(name, 0.92);
+        }
+      });
+    });
+  }
+
+  const ROMORK_SETS = [
+    [[4, 4, 4], [4, 4, 4], [3, 3, 3], [3, 3, 3], [2, 2, 2], [1, 1, 1]],
+    [[4, 4, 4], [4, 1, 1], [3, 1, 1], [3, 1, 1], [2, 1, 1], [1, 1, 1]],
+    [[4, 4, 1], [1, 1, 4], [3, 3, 1], [1, 1, 3], [2, 2, 2], [1, 1, 1]],
+  ];
+  /* Yerleşim sürgüsü: aynı üç görünüşü veren üç farklı yerleşim (en az sayı gösterilmez). */
+  function romorkOf(n) {
+    const index = Math.max(1, Math.min(ROMORK_SETS.length, Math.round(Number(n)) || 1)) - 1;
+    return ROMORK_SETS[index].map((row) => row.slice());
   }
 
   function stackHeights(values) {
