@@ -982,13 +982,14 @@
       label: 'Römork yığını (3B)',
       views: true,
       split: true,
+      plainViews: true,
       params: [{ name: 'yerlesim', label: 'Yerleşim', min: 1, max: 3, step: 1, value: 1 }],
       ortho(values) {
         return stackViewPanels(romorkOf(values && values.yerlesim));
       },
-      required: ['taban', 'k1'],
+      required: ['taban', 'r1'],
       build(b, v) {
-        buildStack(b, romorkOf(v && v.yerlesim));
+        romorkBuild(b, romorkOf(v && v.yerlesim));
       },
     },
 
@@ -1147,6 +1148,45 @@
     return Math.max(min, Math.min(max, number));
   }
 
+  /* Römork yığını (hızlı): her sütun için yalnız görünen yüzler, sütun başına
+     en çok beş poligon. Birim küp nesnesi yok; GeoGebra'da nesne sayısı küçük kalır. */
+  function romorkBuild(b, heights) {
+    const depth = heights.length;
+    const width = heights[0].length;
+    const top = Math.max(1, ...heights.flat());
+    const x0 = -width / 2;
+    const y0 = -depth / 2;
+    const z0 = VIEW_CENTER_Z - top / 2;
+    b.polygon3('taban', [
+      [x0, y0, z0], [x0 + width, y0, z0], [x0 + width, y0 + depth, z0], [x0, y0 + depth, z0],
+    ]);
+    b.color('taban', FACE_COLORS.bottom);
+    b.fill('taban', 0.35);
+    const at = (j, i) => (j >= 0 && j < depth && i >= 0 && i < width ? heights[j][i] : 0);
+    let count = 0;
+    const emit = (points, color) => {
+      count += 1;
+      b.paint({ kind: 'poly', name: `r${count}`, points, color, fill: 1, thickness: 1 });
+    };
+    heights.forEach((row, j) => {
+      row.forEach((h, i) => {
+        if (h <= 0) return;
+        const x = x0 + i;
+        const y = y0 + j;
+        const zt = z0 + h;
+        emit([[x, y, zt], [x + 1, y, zt], [x + 1, y + 1, zt], [x, y + 1, zt]], FLAT_FACES.top);
+        const nf = at(j - 1, i);
+        if (nf < h) emit([[x, y, z0 + nf], [x + 1, y, z0 + nf], [x + 1, y, zt], [x, y, zt]], FLAT_FACES.front);
+        const nb = at(j + 1, i);
+        if (nb < h) emit([[x, y + 1, z0 + nb], [x + 1, y + 1, z0 + nb], [x + 1, y + 1, zt], [x, y + 1, zt]], FLAT_FACES.back);
+        const nl = at(j, i - 1);
+        if (nl < h) emit([[x, y, z0 + nl], [x, y + 1, z0 + nl], [x, y + 1, zt], [x, y, zt]], FLAT_FACES.left);
+        const nr = at(j, i + 1);
+        if (nr < h) emit([[x + 1, y, z0 + nr], [x + 1, y + 1, z0 + nr], [x + 1, y + 1, zt], [x + 1, y, zt]], FLAT_FACES.right);
+      });
+    });
+  }
+
   /* Düzensiz yığın gövdesi: taban plakası ve her birim küp ayrı nesne. */
   function buildStack(b, heights) {
     const depth = heights.length;
@@ -1256,7 +1296,7 @@
           parts.push(`<rect x="${x0 + col * cell}" y="${28 + row * cell}" width="${cell - 1.5}" height="${cell - 1.5}" rx="3" fill="${filled ? panel.fill : '#ffffff'}" stroke="${filled ? '#7056c9' : '#e6e1f6'}" stroke-width="${filled ? 0.9 : 0.7}"/>`);
         }
       }
-      parts.push(`<text x="${index * 96 + 48}" y="${32 + rows * cell + 10}" text-anchor="middle" font-size="9.5" fill="#6b7a90">${cols} × ${rows} · kaç kare?</text>`);
+      if (!(conf && conf.plainViews)) parts.push(`<text x="${index * 96 + 48}" y="${32 + rows * cell + 10}" text-anchor="middle" font-size="9.5" fill="#6b7a90">${cols} × ${rows} · kaç kare?</text>`);
     });
     parts.push('</svg>');
     return parts.join('');
