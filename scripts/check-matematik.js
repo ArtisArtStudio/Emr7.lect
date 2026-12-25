@@ -86,7 +86,7 @@ assert.ok(GG && typeof GG.mount === 'function' && typeof GG.script === 'function
 const localTypes = SAHNE.types();
 const geoTypes = GG.types();
 /* kup-dondur: eş küp yapısı serbest döndürülerek incelenir (görünüm sorusu). */
-const GEO_3D = ['prizma3b', 'hacim', 'birim-donusum', 'uc-gorunum', 'bilesik-hacim', 'kup-dondur', 'duzensiz-yigin', 'acim', 'kup-net', 'kup-kur-ggb'];
+const GEO_3D = ['prizma3b', 'hacim', 'birim-donusum', 'uc-gorunum', 'bilesik-hacim', 'kup-dondur', 'duzensiz-yigin', 'romork-yigin', 'acim', 'kup-net', 'kup-kur-ggb'];
 assert.deepEqual(geoTypes.slice().sort(), GEO_3D.slice().sort(),
   `GeoGebra yalnız 3B cisim sahnelerinde olmalı: ${geoTypes.join(', ')}`);
 /* Dokunarak küp kurma yalnız GeoGebra ile yapılır: yerel eşleniği kaldırıldı. */
