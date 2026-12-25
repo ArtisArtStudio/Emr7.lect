@@ -987,7 +987,7 @@
       ortho(values) {
         return stackViewPanels(romorkOf(values && values.yerlesim));
       },
-      required: ['taban', 'k1'],
+      required: ['taban', 'r1'],
       build(b, v) {
         romorkBuild(b, romorkOf(v && v.yerlesim));
       },
