@@ -434,7 +434,7 @@
   }
 
   /* Düzensiz yığın çizimi: ortak gövde; yapı desenden ya da sabit römork yığınından gelir. */
-  function drawStack(heights) {
+  function drawStack(heights, plain) {
     const depth = heights.length;
     const width = heights[0].length;
     const top = Math.max(1, ...heights.flat());
@@ -444,7 +444,7 @@
     const totalW = width * u + depth * du;
     const x0 = 34 + Math.max(0, (270 - totalW) / 2);
     const y0 = 104 + top * u + depth * dv;
-    const parts = [note(40, 30, 'Her sütunun yüksekliği farklı: görünümler basamaklı olur.', { size: 12 })];
+    const parts = plain ? [] : [note(40, 30, 'Her sütunun yüksekliği farklı: görünümler basamaklı olur.', { size: 12 })];
     for (let j = depth - 1; j >= 0; j -= 1) {
       for (let level = 0; level < top; level += 1) {
         for (let i = 0; i < width; i += 1) {
@@ -476,21 +476,23 @@
           }));
         });
       });
-      parts.push(text(boxX + 50, 165, `${num(cols)} × ${num(rows)} kare`, { size: 11, anchor: 'middle', weight: 700, fill: '#41506a' }));
-      parts.push(text(boxX + 50, 184, 'dolu kare: ?', { size: 10.5, anchor: 'middle', fill: '#6b7a90' }));
-      parts.push(text(boxX + 50, 201, 'sen say', { size: 9.5, anchor: 'middle', fill: '#8a93a3' }));
+      if (!plain) {
+        parts.push(text(boxX + 50, 165, `${num(cols)} × ${num(rows)} kare`, { size: 11, anchor: 'middle', weight: 700, fill: '#41506a' }));
+        parts.push(text(boxX + 50, 184, 'dolu kare: ?', { size: 10.5, anchor: 'middle', fill: '#6b7a90' }));
+        parts.push(text(boxX + 50, 201, 'sen say', { size: 9.5, anchor: 'middle', fill: '#8a93a3' }));
+      }
     });
-    parts.push(note(40, H - 18, 'Dolu kare görünür, boş kare görünmez; üç görünüm birlikte okunur.', { size: 11.5 }));
+    if (!plain) parts.push(note(40, H - 18, 'Dolu kare görünür, boş kare görünmez; üç görünüm birlikte okunur.', { size: 11.5 }));
     return parts.join('');
   }
 
   /* Römork: satır = uzunluk boyunca 6 dilim, sütun = genişlik 3 dilim. */
   const ROMORK_SETS = [
-    [[4, 4, 4], [4, 4, 4], [3, 3, 3], [3, 3, 3], [2, 2, 2], [1, 1, 1]],
-    [[4, 4, 4], [4, 1, 1], [3, 1, 1], [3, 1, 1], [2, 1, 1], [1, 1, 1]],
-    [[4, 4, 1], [1, 1, 4], [3, 3, 1], [1, 1, 3], [2, 2, 2], [1, 1, 1]],
+    [[4, 4, 1], [1, 1, 4], [3, 1, 1], [3, 1, 1], [2, 1, 1], [1, 1, 1]],
+    [[4, 1, 1], [1, 4, 4], [1, 3, 1], [1, 1, 3], [1, 2, 1], [1, 1, 1]],
+    [[1, 4, 1], [4, 1, 4], [1, 1, 3], [3, 1, 1], [1, 2, 1], [1, 1, 1]],
   ];
-  /* Yerleşim sürgüsü: aynı üç görünüşü veren üç farklı yerleşim (en az sayı gösterilmez). */
+  /* Yerleşim sürgüsü: üç görünüşü de veren üç farklı yerleşim; her biri 32 balya (en az sayı). */
   function romorkOf(n) {
     const index = Math.max(1, Math.min(ROMORK_SETS.length, Math.round(Number(n)) || 1)) - 1;
     return ROMORK_SETS[index].map((row) => row.slice());
@@ -1812,7 +1814,7 @@
     'romork-yigin': {
       params: [{ name: 'yerlesim', label: 'Yerleşim', min: 1, max: 3, step: 1, value: 1 }],
       draw(state) {
-        return drawStack(romorkOf(state.yerlesim));
+        return drawStack(romorkOf(state.yerlesim), true);
       },
     },
 

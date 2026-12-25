@@ -977,7 +977,7 @@
     },
 
     /* Römork yığını: 6 uzunluk × 3 genişlik; katlar yandan görünüme göre 4, 4, 3, 3, 2, 1.
-       Sürgü aynı üç görünüşü veren farklı yerleşimleri gösterir; en az sayı sahnede verilmez. */
+       Sürgü üç görünüşü de veren, her biri en az sayıda (32) balyalı üç yerleşimi gösterir. */
     'romork-yigin': {
       label: 'Römork yığını (3B)',
       views: true,
@@ -1175,11 +1175,11 @@
   }
 
   const ROMORK_SETS = [
-    [[4, 4, 4], [4, 4, 4], [3, 3, 3], [3, 3, 3], [2, 2, 2], [1, 1, 1]],
-    [[4, 4, 4], [4, 1, 1], [3, 1, 1], [3, 1, 1], [2, 1, 1], [1, 1, 1]],
-    [[4, 4, 1], [1, 1, 4], [3, 3, 1], [1, 1, 3], [2, 2, 2], [1, 1, 1]],
+    [[4, 4, 1], [1, 1, 4], [3, 1, 1], [3, 1, 1], [2, 1, 1], [1, 1, 1]],
+    [[4, 1, 1], [1, 4, 4], [1, 3, 1], [1, 1, 3], [1, 2, 1], [1, 1, 1]],
+    [[1, 4, 1], [4, 1, 4], [1, 1, 3], [3, 1, 1], [1, 2, 1], [1, 1, 1]],
   ];
-  /* Yerleşim sürgüsü: aynı üç görünüşü veren üç farklı yerleşim (en az sayı gösterilmez). */
+  /* Yerleşim sürgüsü: üç görünüşü de veren üç farklı yerleşim; her biri 32 balya (en az sayı). */
   function romorkOf(n) {
     const index = Math.max(1, Math.min(ROMORK_SETS.length, Math.round(Number(n)) || 1)) - 1;
     return ROMORK_SETS[index].map((row) => row.slice());
