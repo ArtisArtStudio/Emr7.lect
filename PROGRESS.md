@@ -75,3 +75,31 @@ Bu dosya oturumlar arasında devir notu olarak tutulur. Her önemli değişiklik
 ## Diğer dallar
 
 - Uzak depoda eski `arena/*` dalları var. Başka oturumların dalları olabileceği için bu oturumdan silinmedi. Birleştirilmiş ve artık gerekmeyenler kullanıcı onayıyla silinmeli.
+
+
+## 2026-12-27 güncellemesi (dal: `arena/a016450f-emr7-lect`, taban `origin/main` 99e870f / PR #50)
+
+Hafta 11 ve 12 konu anlatımları "soru üstünde anlatım" biçimine çevrildi; şekil tekrarı azaltıldı.
+Tüm denetimler geçti (content 291 soru, matematik, layout, static, secrets, science, social, din, qr, turkce).
+
+### Figür motoru (`matematik-figure.js`, `veri-nokta`)
+- `mark: 'median'` sıralama üzerinden ortanca noktalarını kırmızı işaretler ve "ortanca" etiketi çizer (çift sayıda iki orta nokta).
+- `mark: 'mode'` en sık değeri/tepe değerleri işaretler.
+- `options.min` ekseni verilen değerden başlatır; uzun etiketler 3 kademeli dizilir (boy verisinde etiket çakışması yok).
+- Doğrulama: median [16,9,12,20,14]→14; çift sayıda [8,10,10,12,15,40]→[10,12]; mode [5,5,7,9,9,9,12]→üç 9.
+
+### Hafta 11 learn (soru üstünde anlatım)
+- Başlıklar kutu başlıklarıyla eşleşir: Geçiş (1 m³ kaç dm³), Eşlik (ayrıtı 2 dm küp kaç litre), Düzgün olmayan cisim (su seviyesi farkı); araya 2,5 m³ kaç litre soru-bloğu eklendi.
+- Römork bloğu ve ilk iki check aynen korundu; yeni check: iç ölçüleri 40×25×20 cm kabın hacmi 20 L.
+- Explore adımları 1 ve 3'teki küp şekilleri kaldırıldı (tekrar azaltma); içerik tarafında summary/examples/points/terms soru üstünde anlatıma çevrildi (508 kelime).
+- Denetçi notu: bilgi kutusu başlığı, bloğun `heading` başlangıcıyla birebir eşleşmeli.
+
+### Hafta 12 (baştan yazıldı, 22 etkinlik)
+- Terim terim anlatım: aritmetik ortalama, ortanca, tepe değer, açıklık — her biri çözümlü örnek soru üstünde; ardından veri türleri (kategorik/nicel), evren-örneklem ve kişisel veri.
+- Yatay eksen tekrarı ve çocuk boyu sorusu kaldırıldı; basketbol sütunları, ekran süresi, sıcaklık, kantin bekleme, makarna fiyatı gibi farklı bağlamlar kullanıldı.
+- Ortanca/tepe işaretli sorular: warmup median 225, mode 225; learn check median 14, açıklık 12; hepsi hesapla doğrulandı.
+- İçerik tarafı (summary/examples/points/terms) aynı yapıyla güncellendi (453 kelime); terimler: Aritmetik ortalama, Ortanca (medyan), Tepe değer, Açıklık.
+
+### Bilinen kalan işler
+- GeoGebra/sahne canlı görünümü ve mobil görünüm hâlâ tarayıcısız doğrulanamadı.
+- `index.html` sürümleri: figure v17, kitap v23, content v11.

@@ -1270,26 +1270,55 @@
     const left = 34;
     const right = 328;
     const axisY = 118;
-    const px = (value) => left + (value / max) * (right - left);
+    /* Eksen başlangıcı istenirse (ör. boy verisi): çentikler dürüstçe etiketlenir. */
+    const lo = Number.isFinite(Number(options.min)) ? Math.min(Math.max(0, Number(options.min)), Math.min(...values)) : 0;
+    const px = (value) => left + ((value - lo) / Math.max(1, max - lo)) * (right - left);
     const parts = [txt(16, 24, options.title || `${values.length} veri · ${unit || 'sayı doğrusu'}`, { size: 12, weight: 700, fill: ACCENT })];
     parts.push(line(left, axisY, right, axisY, { width: 1.6 }));
     /* Çentik adımı eksene sığacak biçimde seçilir: 6000 gibi büyük üst sınırda
        her birim için çentik çizmek yüzlerce düğüm üretip sayfayı şişiriyordu. */
     const nice = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000];
-    const step = nice.find((candidate) => candidate >= max / 8) || nice[nice.length - 1];
-    for (let value = 0; value <= max; value += step) {
+    const step = nice.find((candidate) => candidate >= (max - lo) / 8) || nice[nice.length - 1];
+    for (let value = lo; value <= max; value += step) {
       parts.push(line(px(value), axisY - 5, px(value), axisY + 5, { width: 1 }));
       /* Kenardaki çentik yazısı taşmasın diye içe yaslanır. */
       const edge = px(value) > right - 20 ? 'end' : px(value) < left + 10 ? 'start' : 'middle';
       parts.push(txt(px(value), axisY + 22, String(value), { size: 10.5, anchor: edge, fill: MUTED }));
     }
+    /* Ortanca ve tepe işaretleri sıralama/tekrar hesabıyla bulunur; listenin sırasına bakılmaz. */
+    const entries = values.map((value, index) => ({ value, index }));
+    const byValue = entries.slice().sort((a, b) => a.value - b.value);
+    const marked = new Set();
+    let markLabel = '';
+    let markX = null;
+    if (mark === 'median' && byValue.length) {
+      const n = byValue.length;
+      const mid = n % 2 ? [byValue[(n - 1) / 2]] : [byValue[n / 2 - 1], byValue[n / 2]];
+      mid.forEach((entry) => marked.add(entry.index));
+      markX = px(mid.reduce((sum, entry) => sum + entry.value, 0) / mid.length);
+      markLabel = 'ortanca';
+    } else if (mark === 'mode') {
+      const freq = new Map();
+      values.forEach((value) => freq.set(value, (freq.get(value) || 0) + 1));
+      const topFreq = Math.max(...freq.values());
+      if (topFreq > 1) {
+        const modes = [...freq.entries()].filter(([, count]) => count === topFreq).map(([value]) => value);
+        entries.forEach((entry) => { if (modes.includes(entry.value)) marked.add(entry.index); });
+        markX = px(modes[0]);
+        markLabel = modes.length > 1 ? 'tepe değerler' : 'tepe değer';
+      }
+    }
+    /* Uzun etiketler soldan sağa diziliş sırasına göre üç kademeye ayrılır: komşu etiketler üst üste binmez. */
+    const byX = entries.slice().sort((a, b) => px(a.value) - px(b.value) || a.index - b.index);
+    const levelOf = new Map(byX.map((entry, rank) => [entry.index, rank % 3]));
     const stacks = new Map();
     values.forEach((value, index) => {
       const count = stacks.get(value) || 0;
       stacks.set(value, count + 1);
       const cx = px(value);
       const cy = axisY - 12 - count * 15;
-      parts.push(circle(cx, cy, 6, { fill: ACCENT, stroke: '#fff', width: 1.6 }));
+      const isMarked = marked.has(index);
+      parts.push(circle(cx, cy, isMarked ? 7 : 6, { fill: isMarked ? '#c03744' : ACCENT, stroke: '#fff', width: 1.6 }));
       /* Değer balonun içine sığmıyorsa üstüne yazılır: dört basamaklı sayı
          altı piksellik daireye sığmaz, dikey kırılırdı. */
       const label = String(value);
@@ -1298,9 +1327,13 @@
         parts.push(txt(cx, cy + 3.5, label, { size: 9, anchor: 'middle', weight: 800, fill: '#fff' }));
       } else {
         /* Komşu değerlerin yazıları çakışmasın: sırayla iki yükseklik kullanılır. */
-        parts.push(txt(cx, cy - 10 - (index % 2) * 12, label, { size: 10, anchor, weight: 700, fill: ACCENT }));
+        parts.push(txt(cx, cy - 10 - levelOf.get(index) * 11, label, { size: 10, anchor, weight: 700, fill: isMarked ? '#c03744' : ACCENT }));
       }
     });
+    if (markX !== null) {
+      parts.push(line(markX, 66, markX, axisY - 8, { stroke: '#c03744', width: 1.4, dash: '4 3' }));
+      parts.push(txt(markX, 58, markLabel, { size: 11, anchor: 'middle', weight: 800, fill: '#c03744', maxWidth: 150 }));
+    }
     if (mark === 'range') {
       const min = Math.min(...values);
       const high = Math.max(...values);

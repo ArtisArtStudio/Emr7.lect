@@ -740,17 +740,19 @@
       topic: 'Hacim ölçme birimleri ve prizma problemleri',
       pages: '144–156',
       summary: [
-        'Hacim birimleri $\\mathrm{m}^3$, $\\mathrm{dm}^3$, $\\mathrm{cm}^3$ ve $\\mathrm{mm}^3$’tür. Uzunlukta her adım $10$ katına çıkarken hacimde her adım $10 \\cdot 10 \\cdot 10 = 1000$ katına çıkar; çünkü hacim üç boyutun çarpımıdır. Bu yüzden $1\\ \\mathrm{m}^3 = 1000\\ \\mathrm{dm}^3$, $1\\ \\mathrm{dm}^3 = 1000\\ \\mathrm{cm}^3$ ve $1\\ \\mathrm{cm}^3 = 1000\\ \\mathrm{mm}^3$ olur. Büyük birimden küçüğe geçerken $1000$ ile çarpar, küçükten büyüğe geçerken $1000$’e böleriz.',
-        'Çarpan her adımda yeniden uygulanır: $1\\ \\mathrm{m}^3$, santimetreküpe iki adımda iner ve $1000 \\cdot 1000 = 1000000\\ \\mathrm{cm}^3$ olur. Litre ile köprü $1\\ \\mathrm{dm}^3 = 1$ L eşitliğidir. Buradan $1\\ \\mathrm{cm}^3 = 1$ mL ve $1\\ \\mathrm{m}^3 = 1000$ L bulunur. $250$ mL’lik bir bardak, $250\\ \\mathrm{cm}^3$ hacminde bir kaptır.',
-        'Litre, hacim birimi olmanın yanında sıvı ölçme birimidir. Litrenin alt basamaklarında çarpan $1000$ değil $10$’dur: $1$ L $= 10$ dL $= 100$ cL $= 1000$ mL. Bu yüzden hacim dönüşümlerinde $1000$’i, litre içi dönüşümlerde $10$’u kullanırız. İki basamak karıştırılırsa sonuç $100$ kat yanlış çıkar.',
-        'Problem çözerken sıralama bellidir: önce bütün ölçüleri aynı birime çevir, sonra hacmi hesapla, en son istenen birime dönüştür. Örneğin uzunluğu $1{,}5$ m, genişliği $1$ m ve derinliği $30$ cm olan bir yatağın hacmi için derinliği $3$ dm yaparız: $15 \\cdot 10 \\cdot 3 = 450\\ \\mathrm{dm}^3$. Ölçüler karıştırılırsa çarpım anlamsız bir sayı verir.',
-        'Günlük hayat problemlerinin çoğu iki adımdır: hacmi bulmak ve birimi çevirmek. Akvaryuma kum eklenince su seviyesi yükselir; yükselen kısmın hacmi kumun hacmine eşittir. Paket ya da koli sayısı tam sayı olmalıdır; bölüm tam çıkmazsa en az kaç paket gerektiğini yukarı yuvarlayarak buluruz. En sık hata, hacim adımında $10$ ile çarpmak ve litre ile $\\mathrm{dm}^3$’ü birbirinden farklı sanmaktır.',
+        'Bir soruyla başlayalım: $1\\ \\mathrm{m}^3$ kaç $\\mathrm{dm}^3$ eder? $1$ metre kenar, desimetrede $10$ dm’dir. $1$ m³’lük küpü $1$ dm’lik birim küplerle doldurursan her kenara $10$ küp girer: tabanda $10 \\cdot 10 = 100$ küp ve $10$ kat; toplam $1000$ birim küp. Yani $1\\ \\mathrm{m}^3 = 1000\\ \\mathrm{dm}^3$. Aynı mantıkla $1\\ \\mathrm{dm}^3 = 1000\\ \\mathrm{cm}^3$ ve $1\\ \\mathrm{cm}^3 = 1000\\ \\mathrm{mm}^3$ olur. **Kural:** büyük birimden küçüğe geçerken $1000$ ile çarp, küçükten büyüğe geçerken $1000$’e böl. İki basamak gerekiyorsa çarpanı iki kez uygularsın: $1\\ \\mathrm{m}^3 = 1000000\\ \\mathrm{cm}^3$.',
+        'İkinci soru: Ayrıtı $3$ dm olan bir küp kaç litre su alır? Önce hacmi bul: $3 \\cdot 3 \\cdot 3 = 27\\ \\mathrm{dm}^3$. Sonra köprüyü kullan: kenarı $1$ dm olan küp tam $1$ litre aldığı için $1\\ \\mathrm{dm}^3 = 1$ L’dir; öyleyse hacim $27$ L olur. Bu köprüden $1\\ \\mathrm{cm}^3 = 1$ mL ve $1\\ \\mathrm{m}^3 = 1000$ L de çıkar. $250$ mL’lik bir bardak, $250\\ \\mathrm{cm}^3$ hacminde bir kaptır.',
+        'Üçüncü soru: $250$ mL kaç cL eder? Litrenin alt basamaklarında çarpan $1000$ değil $10$’dur: $1$ L $= 10$ dL $= 100$ cL $= 1000$ mL. Küçük birimden büyüğe çıkarken $10$’a bölersin: $250 \\div 10 = 25$ cL. Hacim basamağında $1000$’i, litre içi basamakta $10$’u kullanırsın; ikisini karıştırırsan sonuç $100$ kat yanlış çıkar.',
+        'Dördüncü soru (karışık ölçülü problem): Uzunluğu $1{,}5$ m, genişliği $1$ m ve derinliği $30$ cm olan bir yatağın hacmi kaç $\\mathrm{dm}^3$’tür? Sıralama bellidir: önce bütün ölçüleri aynı birime çevir ($1{,}5$ m $= 15$ dm, $30$ cm $= 3$ dm), sonra hacmi hesapla: $15 \\cdot 10 \\cdot 3 = 450\\ \\mathrm{dm}^3$. Ölçüleri çevirmeden çarparsan anlamsız bir sayı bulursun.',
+        'Beşinci soru (düzgün olmayan cisim): Kaba $120$ mL su konuluyor, taş batırılınca seviye $145$ mL oluyor. Taşın hacmi, yükselen suyun hacmidir: $145 - 120 = 25$ mL $= 25\\ \\mathrm{cm}^3$. Günlük problemlerin çoğu iki adımdır: hacmi bulmak ve birimi çevirmek. Paket ya da koli sayısı tam sayı olmalıdır; bölüm tam çıkmazsa yukarı yuvarlarsın. En sık hata, hacim adımında $10$ ile çarpmak ve $1\\ \\mathrm{dm}^3$ ile $1$ L’yi farklı sanmaktır.',
+
       ],
       examples: [
+
         example('Birim dönüşümü', [
           '$2{,}4\\ \\mathrm{dm}^3$ kaç $\\mathrm{cm}^3$’tür?',
-          'Büyük birimden küçüğe iniyoruz; $1\\ \\mathrm{dm}^3 = 1000\\ \\mathrm{cm}^3$ olduğundan $1000$ ile çarparız.',
-          '$2{,}4 \\cdot 1000 = 2400$ bulunur.',
+          'Neden $1000$? $1$ dm kenar $10$ cm’dir; her kenar $10$ katına çıkınca hacim $10 \\cdot 10 \\cdot 10 = 1000$ katına çıkar ve $1\\ \\mathrm{dm}^3 = 1000\\ \\mathrm{cm}^3$ olur.',
+          'Büyük birimden küçüğe iniyoruz; $1000$ ile çarparız: $2{,}4 \\cdot 1000 = 2400$.',
           'Kontrol: sayı büyüdü, çünkü daha küçük birim kullanıldı.',
         ], '$2400\\ \\mathrm{cm}^3$'),
         example('Yükseklik bulma', [
@@ -764,19 +766,23 @@
           'Taban alanı $1000\\ \\mathrm{cm}^2$; suyun yüksekliği $15000 \\div 1000 = 15$ cm’dir.',
           'Kumun hacmi yükselen kısmın hacmidir: $1000 \\cdot 0{,}4 = 400\\ \\mathrm{cm}^3$.',
           'Boş kısmın yüksekliği $25 - 15 - 0{,}4 = 9{,}6$ cm; boş hacim $9600\\ \\mathrm{cm}^3 = 9{,}6$ L’dir.',
-        ], 'Kum $400\\ \\mathrm{cm}^3$; akvaryuma $9{,}6$ L su daha gerekir.'),
+        ], 'Kum $400\\ \\mathrm{cm}^3$; akvaryuma $9{,}6$ L su daha gerekir.')
+
       ],
       points: [
-        'Hacim birimlerinde her adım $1000$ kattır.',
+        'Hacimde her adım $1000$ kattır: kenar $10$ katına çıkar, hacim $10 \\cdot 10 \\cdot 10$ katına.',
         'Büyük birimden küçüğe geçerken $1000$ ile çarp, küçükten büyüğe geçerken $1000$’e böl.',
         '$1\\ \\mathrm{dm}^3 = 1$ L ve $1\\ \\mathrm{cm}^3 = 1$ mL’dir.',
         'Litre alt basamaklarında her adım $10$ kattır.',
-        'İşlemden önce bütün ölçüler aynı birime çevrilir; paket sayısı tam sayı olmalıdır.',
+        'Önce bütün ölçüleri aynı birime çevir; paket sayısı tam sayı olmalıdır.',
+
       ],
       terms: [
-        term('Birim dönüşümü', 'Bir ölçüyü farklı bir birimle ifade etme; hacimde her adım $1000$ kattır.', 'birim-merdiven', '$\\mathrm{dm}^3 \\leftrightarrow \\mathrm{cm}^3$ çevrimlerinde'),
-        term('Desimetreküp', 'Kenarı $1$ desimetre olan küpün hacmi; $1$ litreye eşittir.', 'litre-kup', 'Kapasite–hacim ilişkisinde'),
-        term('Mililitre', 'Litrenin binde biri; $1\\ \\mathrm{cm}^3$ hacme eşittir.', 'olcek-kap', 'Tariflerde ve dereceli kaplarda'),
+        term('Desimetreküp', 'Kenarı $1$ dm olan küpün hacmi. $1$ litreye eşittir; litre köprüsünün dayanağıdır.', 'litre-kup', 'Küp kapların hacmini litreye çevirirken'),
+        term('Litre', 'Sıvı ölçme birimi. $1$ L, $1\\ \\mathrm{dm}^3$ hacme eşittir; alt basamaklarda çarpan $10$’dur.', null, 'Su ve içecek miktarlarında'),
+        term('Mililitre', 'Litrenin binde biri; $1\\ \\mathrm{cm}^3$ hacme eşittir. Dereceli kaplarda kullanılır.', 'olcek-kap', 'Tariflerde ve dereceli kaplarda'),
+        term('Birim dönüşümü', 'Bir ölçüyü farklı bir birimle ifade etme; hacimde her adım $1000$ kattır.', 'birim-merdiven', 'Hacim problemlerinin her adımında'),
+
       ],
       scenes: [
         {
@@ -811,43 +817,46 @@
       topic: 'İstatistiksel araştırma süreci, veri türleri ve veri özetleme',
       pages: '157–175',
       summary: [
-        'İstatistiksel araştırma dört adımda yürür: **araştırma sorusunu belirleme, verileri toplama ve analize hazırlama, veri analizi (görselleştirme ve özetleme), sonucu yorumlayıp karar verme**. Adımlar sıralıdır; soru net değilse veri işe yaramaz, veri uygun toplanmamışsa grafik yanıltır, grafik doğru okunmazsa karar hatalı çıkar. Her adımda bir sonrakine sağlam temel hazırlanır.',
-        'İyi bir araştırma sorusu **ölçülebilir, net ve değişkeni belli** olmalıdır. “Spor iyi midir?” ölçülemez; “7. sınıf öğrencileri haftada kaç saat spor yapıyor?” ölçülebilir. Soru ayrıca **değişebilirlik** taşımalıdır: cevaplar kişiden kişiye ya da zamana göre değişmelidir. Verilerin toplanabileceği en geniş gruba **evren**, evreni temsil eden küçük gruba **örneklem** denir; örneklem evreni temsil etmezse sonuç yanlı çıkar.',
-        'Veri toplarken kime sorulacağı, kaç kişiye sorulacağı ve cevapların nasıl kaydedileceği önceden planlanır. Hazır verilere güvenilir kaynaklardan, örneğin TÜİK gibi resmî kurumlardan ulaşılabilir; evrenin tamamına ulaşılabiliyorsa örneklem gerekmez. Anket sorularının mahremiyete saygılı olması gerekir: kimlik, sağlık, banka ve adres bilgileri **kişisel veridir** ve izin alınmadan paylaşılmamalıdır.',
-        'Veriler aynı türden değildir. “En sevdiğin mevsim?” cevabı gruplarla ifade edilen **kategorik** veridir; kardeş sayısı gibi sayılarak bulunan **nicel kesikli**, boy ve süre gibi ölçümle bulunan **nicel sürekli** veridir. Tür, grafik seçimini belirler: kategorik veriye sütun ya da daire grafiği, zamanla değişen sürekli veriye çizgi grafiği uygundur. Kategorik veride ortalama hesaplamak anlamsızdır.',
-        'Veri özetlenirken **aritmetik ortalama** (toplamın veri sayısına bölümü), **ortanca** (sıralı veride ortadaki değer), **tepe değer** (en çok tekrar eden) ve yayılım için **açıklık** (en büyük − en küçük) kullanılır. Uç değer ortalamayı kendine doğru çeker; bu yüzden verilerin çoğunu anlatmak için çoğu zaman ortanca tercih edilir. Özetleme aracı, verinin dağılımına göre gerekçeyle seçilmelidir.',
+        'İstatistiksel araştırma dört adımda yürür: **araştırma sorusunu belirleme, verileri toplama ve analize hazırlama, veri analizi (görselleştirme ve özetleme), sonucu yorumlayıp karar verme**. Adımlar sıralıdır; soru net değilse veri işe yaramaz, veri uygun toplanmamışsa grafik yanıltır, grafik doğru okunmazsa karar hatalı çıkar.',
+        'Bir soruyla başlayalım: Dört arkadaşın attığı basketler $4, 6, 8, 2$. Ortalama kaçtır? Adım 1: topla: $4 + 6 + 8 + 2 = 20$. Adım 2: kişi sayısına böl: $20 \\div 4 = 5$. **Aritmetik ortalama**, toplamın veri sayısına bölümüdür; toplamı herkese eşit paylaştırmak gibidir. Ama tek bir uç değer ortalamayı kendine doğru çeker: bir arkadaş $20$ basket atsaydı (sayılar $20, 6, 8, 2$ olsaydı) ortalama $36 \\div 4 = 9$ olurdu ve bu tipik değeri yanlış anlatırdı.',
+        'İkinci soru: Puanlar $18, 7, 12, 25, 15$. Ortanca kaçtır? Adım 1: sırala: $7, 12, 15, 18, 25$. Adım 2: tam ortadaki (3.) değeri işaretle: $15$. **Ortanca**, sıralı veride ortada kalan değerdir. Veri sayısı çift ise ortadaki iki değerin ortalaması alınır: $8, 11, 14, 17$ verisinde ortanca $(11 + 14) \\div 2 = 12{,}5$’tir. Ortanca uç değerlerden etkilenmez; $43$ gibi aykırı bir değer ortancayı yerinden oynatmaz.',
+        'Üçüncü soru: Veriler $6, 9, 9, 13, 17, 25$. **Tepe değer** için tekrarları say: $9$ iki kez geçiyor, diğerleri birer kez; tepe değer $9$’dur. **Açıklık** için en büyükten en küçüğü çıkar: $25 - 6 = 19$. Açıklık, verilerin ne kadar yayıldığını gösterir. Kategorik veride tepe değer, en çok seçilen gruptur; örneğin en sevilen mevsim sayımında en kalabalık grup tepe gruptur.',
+        'Veri türünü de unutmayalım: “En sevdiğin mevsim?” **kategorik** veridir; kardeş sayısı **nicel kesikli**, boy ve süre **nicel sürekli** veridir. Tür, grafik seçimini belirler: kategorik veriye sütun ya da daire grafiği, zamanla değişen sürekli veriye çizgi grafiği uygundur. Araştırma planlanırken evren ve onu temsil eden örneklem belirlenir; kimlik, sağlık, banka ve adres bilgileri **kişisel veridir** ve izin alınmadan paylaşılmamalıdır.',
+
       ],
       examples: [
-        example('Araştırma sorusu seçimi', [
-          'Aday soruları üç koşulla denetle: ölçülebilirlik, netlik ve değişebilirlik.',
-          '“Su içmeyi sever misiniz?” duygu sorar; cevap ölçülemez, değişken belli değildir.',
-          '“Bir günde toplam kaç litre su içersiniz?” ölçülebilir ama tek kişiyi sorar; grup eğilimini vermez.',
-          '“7/A sınıfı öğrencilerinin günlük su tüketim eğilimi nasıldır?” grubu ve değişkeni net söyler; cevaplar öğrenciden öğrenciye değişir.',
-        ], 'Uygun araştırma sorusu üçüncüsüdür: grup, değişken ve değişebilirlik açıktır.'),
-        example('Veri türü ve grafik seçimi', [
-          '“En sevdiğin mevsim?” cevapları grup adıdır: kategorik veri.',
-          '“Kaç kardeşin var?” sayılarak bulunur: nicel ve kesikli veri.',
-          '“Boyun kaç cm?” ölçümle bulunur, ara değerler alır: nicel ve sürekli veri.',
-          'Sürekli veriyi aralıklara bölerek sütun grafiğiyle, zamanla değişimi çizgi grafiğiyle gösterirsin.',
-        ], 'Kategorik · nicel-kesikli · nicel-sürekli; grafik seçimi veri türüne göre yapılır.'),
-        example('Uç değerde özetleme seçimi', [
-          'Puanlar: $12, 14, 15, 16, 43$. Toplam $100$ olduğundan ortalama $100 \\div 5 = 20$ puandır.',
-          'Sıralı listenin ortası $15$ olduğundan ortanca $15$ puandır.',
-          'Verilerin çoğu $12$–$16$ aralığındadır; $43$ uç değeri ortalamayı yukarı çekmiştir.',
-        ], 'Tipik puanı anlatmak için ortanca ($15$) seçilir; ortalama uç değerden etkilenmiştir.'),
+        example('Ortanca adım adım', [
+          'Puanlar karışık sırada: $9, 21, 14, 5, 17$. Ortancayı bulalım.',
+          'Karışık sıraya bakma; önce küçükten büyüğe sırala: $5, 9, 14, 17, 21$.',
+          'Tam ortadaki (3.) değeri işaretle: $14$.',
+          'Çift sayıda veride ortadaki iki değerin ortalamasını alırdın; burada $5$ veri var, ortada tek değer duruyor.',
+        ], 'Ortanca $14$ puandır.'),
+        example('Tepe değer ve açıklık', [
+          'Veriler: $10, 14, 14, 18, 21, 30$. Önce tekrarları sayalım: $14$ iki kez geçiyor, diğerleri birer kez.',
+          'En çok tekrar eden $14$ olduğu için tepe değer $14$’tür.',
+          'Açıklık için en büyüğü ($30$) ve en küçüğü ($10$) bulup farkını alalım: $30 - 10 = 20$.',
+        ], 'Tepe değer $14$, açıklık $20$’dir.'),
+        example('Ortalama ve uç değer', [
+          'Sayılar: $12, 18, 24, 30$. Toplam $84$ olduğundan ortalama $84 \\div 4 = 21$’dir.',
+          'Veri setine $90$ eklenirse toplam $174$ olur; ortalama $174 \\div 5 = 34{,}8$’e çıkar.',
+          'Ortanca ise sıralı liste $12, 18, 24, 30, 90$ olduğunda $24$ olarak yerinde kalır.',
+        ], 'Uç değer ortalamayı $34{,}8$’e çeker; ortanca $24$ tipik değeri doğru anlatır.'),
+
       ],
       points: [
-        'İstatistiksel araştırma dört adımda yürür.',
-        'Araştırma sorusu ölçülebilir, net ve değişebilir olmalıdır.',
-        'Evren ile örneklem farklıdır; örneklem evreni temsil etmelidir.',
-        'Veri kategorik, nicel-kesikli ya da nicel-sürekli olabilir.',
-        'Uç değer varken ortanca, tipik değeri ortalamadan iyi anlatır.',
+        'Aritmetik ortalama: toplam ÷ veri sayısı; toplamı eşit paylaştırır.',
+        'Ortanca: sıralı veride ortadaki değer; çift sayıda ortadaki ikinin ortalamasıdır.',
+        'Tepe değer: en çok tekrar eden değer ya da gruptur.',
+        'Açıklık: en büyük − en küçük; verilerin yayılımını gösterir.',
+        'Uç değer ortalamayı çeker, ortancayı etkilemez.',
+
       ],
       terms: [
-        term('Araştırma sorusu', 'Ölçülebilir, net ve değişkeni belli; cevapları değişebilen sorudur.', 'sutun-grafik', 'Araştırmanın ilk adımında yazılır'),
-        term('Evren ve örneklem', 'Evren, verinin toplanabileceği en geniş gruptur; örneklem evreni temsil eden seçilmiş küçük gruptur.', null, 'Araştırma planlanırken belirlenir'),
-        term('Kategorik veri', 'Gruplarla ifade edilen, sayılmayan veridir; ortalaması hesaplanmaz.', 'kategori', '“En sevdiğin mevsim?” gibi sorularda'),
-        term('Nicel veri', 'Sayıyla ifade edilen veridir; sayılarak bulunan kesikli, ölçülerek bulunan sürekli olabilir.', 'veri-nokta', 'Boy, süre ve kardeş sayısı sorularında'),
+        term('Aritmetik ortalama', 'Verilerin toplamının veri sayısına bölümü; toplamı eşit paylaştırma anlamı taşır.', 'ortalama-ok', '“Tipik değer” sorulduğunda, uç değer yoksa'),
+        term('Ortanca (medyan)', 'Sıralı veride ortada kalan değer; çift sayıda veride ortadaki iki değerin ortalaması.', 'ortanca-ok', 'Uç değer varken tipik değeri anlatırken'),
+        term('Tepe değer', 'En çok tekrar eden değer ya da grup. Birden çok tepe değer olabilir.', 'tepe', 'Veri dağılımının en sık noktasını anlatırken'),
+        term('Açıklık', 'En büyük değer ile en küçük değer arasındaki fark.', 'aciklik-ok', 'Verinin yayılımını anlatırken'),
+
       ],
       scenes: [
         {
