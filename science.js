@@ -1611,6 +1611,7 @@
         const weekId = Number(target.dataset.scienceWeekSelect);
         if (!WEEK_BY_ID.has(weekId)) return;
         progress.selectedWeek = weekId;
+        try { const hist = window.history; const loc = window.location; if (hist && typeof hist.replaceState === 'function' && loc && loc.href) { const url = new URL(loc.href); url.searchParams.set('subject', 'fen'); url.searchParams.set('week', String(weekId)); hist.replaceState(null, '', url); } } catch (error) { /* adres güncellenemedi */ }
         persist();
         render();
         document.getElementById('scienceWeekTitle')?.focus?.({ preventScroll: true });

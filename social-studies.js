@@ -1630,6 +1630,7 @@
         const nextWeek = Number(selectButton.dataset.socialSelect);
         if (!WEEK_BY_ID.has(nextWeek)) return;
         progress.selectedWeek = nextWeek;
+        try { const hist = window.history; const loc = window.location; if (hist && typeof hist.replaceState === 'function' && loc && loc.href) { const url = new URL(loc.href); url.searchParams.set('subject', 'sosyal'); url.searchParams.set('week', String(nextWeek)); hist.replaceState(null, '', url); } } catch (error) { /* adres güncellenemedi */ }
         activeActivityWeekId = nextWeek;
         activeActivityIndex = 0;
         persist();
