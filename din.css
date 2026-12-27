@@ -13,7 +13,7 @@
 .din-hero .print{background:#ffffff1f;border-color:#ffffff40;color:#fff}
 .din-hero .print:hover{border-color:#ffe0a1}
 .din-layout{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
-.din-nav{padding:16px;position:sticky;top:14px}
+.din-nav{padding:16px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .din-nav h2{font-size:15px;margin:0 0 6px}
 .din-nav-note{margin:0 0 12px;font-size:12px;color:var(--muted);line-height:1.5}
 .din-question-list{display:grid;gap:6px;max-height:640px;overflow:auto}

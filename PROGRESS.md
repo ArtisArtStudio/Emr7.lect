@@ -1,0 +1,73 @@
+# İlerleme günlüğü
+
+Bu dosya oturumlar arasında devir notu olarak tutulur. Her önemli değişiklikten sonra güncellenir. Yeni bir sohbet açıldığında önce bu dosyayı okuyun.
+
+## Genel kurallar (kullanıcı kararları)
+
+- Soru azaltma yasak. Yalnızca hatalı, belirsiz veya birbirine benzeyen sorular değiştirilir.
+- Her soruda ipucu ve çözüm bulunur; konu anlatımı öğrenme bölümünde yer alır.
+- Yasaklı bağlamlar: zar, süt kutusu, kibrit, hediye paketi (kırmızı kurdele), makas/kâğıt temelli 5. uygulama alanı.
+- Görseller soruda verilen bilgiyi gösterir; görsel cevabı veya formülü vermez.
+- Kare prizma görselleri dik (yüksek) olmalı, küpe benzememeli.
+- Saçma veya niteliksel sorular yasak.
+- Ders kitabı PDF'leri GitHub'a eklenmez: repo herkese açık GitHub Pages sitesidir ve MEB kitapları telifli. Kaynak materyaller `google_drive/` klasöründe tutulur (`.gitignore`'da).
+- Çalışma dalı: `arena/56ddd783-emr7-lect` (`arena/38ee8f2a-emr7-lect`'ten türedi). Yalnızca bu dala commit ve push yapılır; `main`'e doğrudan yazılmaz.
+
+## Matematik: hacim ve birim çevirme (MAT.7.4.5, MAT.7.4.6)
+
+### Durum
+
+- Hafta 10 (hacim bağıntısı) ve hafta 11 (birim dönüşümü, prizma problemleri) içerikleri `matematik-kitap.js` ve `matematik-content.js` içinde **baştan düzeltildi** (2026-12-27): her soru ders kitabı PDF'leri (pypdf ile okundu, hacim bölümü s. 134–156) ile karşılaştırıldı; soru sayısı azaltılmadı (hafta 10 practice 9, hafta 11 practice 11; etkinlik toplamı 290 korundu). Konu anlatımı ÖĞRENELİM aşamalarında; her soruda ipucu ve çözüm var.
+- Düzeltmeler: benzer sorular (eski 10-Q1/Q6, 10-Q4/Q5, 11-Q2/Q3/Q5/Q6/Q11 kalıpları) farklı kitap kalıpları ve birbirinden ayrı günlük hayat bağlamlarıyla değiştirildi; yasak bağlamlar (zar, süt kutusu, kibrit, hediye paketi/kurdele, makas/kâğıt) hafta 10–11'den kaldırıldı (content'teki zar ve süt kutusu kontrol soruları da değiştirildi). Görseller yalnız verilen bilgiyi gösteriyor (formül/cevap basan hacim, birim-merdiven ve litre-küp görselleri sorularda kullanılmıyor; olumsuz/eksik ayrıtlı görsellerde ölçü gizleniyor). Kare prizma görselleri dik (yüksek) seçildi.
+- Kitabın PROBLEM 1–4 kalıpları hafta 11 uygulamaya eklendi: PROBLEM 1 (konteyner + kare prizma kutu, taban 2 dm × yükseklik 15 dm), PROBLEM 2 (yan yüzü 20×30 cm kare prizma, iki olası ayrıt üçlüsü ve vernik maliyeti; kâğıt/kumaş yerine vernik bağlamı), PROBLEM 3 (akvaryumda kum + ek su), PROBLEM 4 (diş fırçalama israfı → şehir tasarrufu → havuz) ve PROBLEM aşamasındaki olimpik havuz.
+- Römork sorusu (hafta 11 ÖĞRENELİM): cevap **32**. Üstten görünüm 6×3 = 18 hücre; önden 4 kat; yandan katmanlar 6, 5, 4, 2 balya. Balyalar havada durmadığı için en az 32 (21 hesabı yanlıştı, kullanılmıyor).
+- Denetimler geçti (2026-12-27): `node --check` (iki dosya), `check-matematik-content.js`, `check-matematik.js`, `check-matematik-layout.js`, `check-static.py`, `check-secrets.py`, `check-science.js`, `check-social-studies.js`, `check-qr-inventory.js`, `check-turkce-extras.js`, `git diff --check`.
+- Sol panel kaydırma düzeltmesi (2026-12-27): matematik ve din sol panelleri `sticky` idi ama yükseklik sınırı yoktu; panel ekrandan uzun olduğu için alt haftalara sağ sayfanın sonuna gitmeden ulaşılamıyordu. `.math-nav` ve `.din-nav` artık `max-height:calc(100vh - 28px); overflow-y:auto` ile kendi içinde kayıyor (Fen/Sosyal/Türkçe panelleri zaten böyleydi). CSS sürüm numaraları artırıldı (`matematik.css?v=20`, `din.css?v=2`). Römork saman balyası sorusu ÖĞRENELİM'de korundu (cevap 32).
+
+### Hafta 10 uygulama aşaması (9 soru)
+
+1. Malzeme kasası iç hacmi (36×24×20 cm)
+2. Eş küplerle katman sayımı (taban 6×4, 3 kat)
+3. İki deponun kapasite karşılaştırması (eş tuğla, fark)
+4. Su deposunda hacimden yükseklik bulma (ters bağıntı)
+5. Kare prizma (2×2×5) ve küp (3³) hacimleri
+6. Cam fanusta hacimden ayrıt bulma (1000 cm³ → 10 cm, görselde ölçü gizli)
+7. 18 eş küple kaç farklı prizma (kitap s. 141)
+8. Kesilmiş prizma: 8×7×5, kalan 244 br³ → kesilen 36 br³ (kitap s. 143)
+9. Kare prizmada ayrıt değişimi yargıları (yükseklik 2 kat → hacim 2 kat doğru; üç ayrıt 2 kat → 2 kat yanlış, 8 kat)
+
+### Hafta 11 uygulama aşaması (11 soru)
+
+1. Su deposu 3 m³ → dm³, cm³ ve litre (iki adım dönüşüm)
+2. Meyve suyu şişesi 2 L → 200 mL bardak sayısı ve cL toplamı (×10 basamağı)
+3. PROBLEM 1: konteyner (2×3×6 m) + 600 kare prizma kutu → taban 2 dm, yükseklik 15 dm
+4. PROBLEM 2: yan yüzü 20×30 cm ahşap saklama kutusu, iki olası durumda yüzey alanı ve vernik maliyeti (160 TL / 210 TL)
+5. PROBLEM 3: akvaryum (40×25×30 cm, 20 L su, kumla seviye +0,5 cm) → kum 500 cm³, ek su 9,5 L
+6. Su kabı 60 cm × 50 cm × 0,4 m → 120 L (karma birimler)
+7. Kalemlik: taban 5 cm kare prizma, hacim 1 dm³ → yükseklik 40 cm (kitap s. 146 kalıbı, dik kare prizma)
+8. Dereceli kapla metal parçası hacmi (150 → 230 mL; 80 cm³ = 0,08 dm³)
+9. Sebze yatağı 2 m × 1,5 m × 35 cm, 60 dm³ paket → en az 18 paket, artan 30 dm³
+10. PROBLEM 4: diş fırçalama israfı → kişi/gün 20 L, 500 bin kişilik şehirde günde 10000 m³ = 4 olimpik havuz
+11. Kitap kolisi ücreti (50×30×80 cm koli, 120 dm³; 25 koli, %10 indirim → 2025 TL; kitap s. 156 kalıbı)
+
+### Ders kitabı kaynağı
+
+- Dosyalar: `kaynak/matematik-7-1/matematik7-1_compressed_5.pdf` (kitap s. 121–150) ve `kaynak/matematik-7-1/matematik7-1_compressed_6.pdf` (s. 151–180). Hacim bölümü s. 134–156. Dosyalar GitHub reposunda; repo herkese açık olduğu için GitHub Pages üzerinden de erişilebilir (kullanıcı kararı).
+- Orijinal yükleme yolu: `/tmp/arena-coding-uploads/` (oturumlar arasında kalıcı olmayabilir).
+- Google Drive'da `matematik7-1` araması sonuç vermedi.
+- Kitabın hacim bölümünden alınan soru tipleri: eş nesnelerle hacim, katman yöntemi, kesilmiş prizma, ayrıt değişimi (D/Y), m³–litre, birim merdiveni, dereceli kapla cisim hacmi, sebze yatağı, akvaryumda kum, diş fırçalama israfı, PROBLEM 1–4 (konteyner, takı kutusu, akvaryum, olimpik havuz).
+
+### Bilinen sorunlar (sonraki oturumda düzeltilecek)
+
+1. GeoGebra ve sahne çizimleri tarayıcıda doğrulanmadı (ortamda tarayıcı yok); hafta 10–11'deki yeni ölçü görsellerinin (özellikle çok ince dik kare prizmalar ve 1 birimlik küçük küpler) canlı görünümü kontrol edilmeli.
+2. Dereceli kap görseli (`olcek-kap`) seviye değerlerini soruya göre gösteremiyor ve sağında hazır eşitlikler yazıyor; hafta 11 uygulamadaki iki dereceli kap sorusunda bu görsel kullanılıyor. Uygun olursa şekil motoruna seviyesi ayarlanabilen bir dereceli kap eklenmeli.
+3. Hafta 11 DÜŞÜN-TARTIŞ-AÇIKLA'daki dört soru (yakıt deposu sıralama, taşan su, 12 L altı kaplar, m³→mm³ zinciri) bilinçli olarak görselsiz metin sorusu; denetim tartışma bölümünü görsel zorunluluğundan muaf tutuyor.
+
+### Sonraki adımlar
+
+1. Commit ve push (yalnız `arena/56ddd783-emr7-lect`), PR aç, kullanıcı onayıyla birleştir.
+2. GeoGebra canlı doğrulaması (tarayıcı gerekir); hafta 10–11 sayfalarının mobil görünümü.
+
+## Diğer dallar
+
+- Uzak depoda eski `arena/*` dalları var. Başka oturumların dalları olabileceği için bu oturumdan silinmedi. Birleştirilmiş ve artık gerekmeyenler kullanıcı onayıyla silinmeli.
