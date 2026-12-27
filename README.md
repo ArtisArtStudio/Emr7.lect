@@ -4,6 +4,8 @@ Türkçe için tema bazlı okuma rotası ve etkinlik paketleri; Sosyal Bilgiler 
 
 **Yayımlanan uygulama:** <https://artisartstudio.github.io/Emr7.lect/>
 
+**Geliştirme ilerlemesi ve devir notları:** [PROGRESS.md](PROGRESS.md)
+
 ## Neler var?
 
 - 2026–2027 taslak haftalık plana dayalı Türkçe çalışma rotası.
