@@ -103,3 +103,8 @@ Tüm denetimler geçti (content 291 soru, matematik, layout, static, secrets, sc
 ### Bilinen kalan işler
 - GeoGebra/sahne canlı görünümü ve mobil görünüm hâlâ tarayıcısız doğrulanamadı.
 - `index.html` sürümleri: figure v17, kitap v23, content v11.
+
+## 2026-12-27 devamı (aynı dal, PR #51 sonrası)
+
+- `veri-nokta` çarpışma düzeltmesi: noktalar x konumunu koruyup soldan sağa en alçak uygun sıraya diziliyor; sıkışık veride yarıçap uyarlanıyor (6→4). Ortanca/tepe etiketi eksenin altına taşındı; işaret çizgisi noktaların arkasında. 12. hafta şekillerinde nokta/yazı çakışması kalmadı (yapay denetim + yerleşim denetimi).
+- Adres yönlendirmesi: `?subject=matematik&week=12` biçimi. Ders değişimi `subject` parametresini, hafta seçimi `week` parametresini yazar; yenileme aynı ders+haftayı açar. Fen/Sosyal'de hafta düğmesi tıklanarak geri yüklenir. Türkçe'nin mevcut `?week=` odak modu korundu.

@@ -1308,39 +1308,114 @@
         markLabel = modes.length > 1 ? 'tepe değerler' : 'tepe değer';
       }
     }
-    /* Uzun etiketler soldan sağa diziliş sırasına göre üç kademeye ayrılır: komşu etiketler üst üste binmez. */
-    const byX = entries.slice().sort((a, b) => px(a.value) - px(b.value) || a.index - b.index);
-    const levelOf = new Map(byX.map((entry, rank) => [entry.index, rank % 3]));
-    const stacks = new Map();
-    values.forEach((value, index) => {
-      const count = stacks.get(value) || 0;
-      stacks.set(value, count + 1);
-      const cx = px(value);
-      const cy = axisY - 12 - count * 15;
-      const isMarked = marked.has(index);
-      parts.push(circle(cx, cy, isMarked ? 7 : 6, { fill: isMarked ? '#c03744' : ACCENT, stroke: '#fff', width: 1.6 }));
-      /* Değer balonun içine sığmıyorsa üstüne yazılır: dört basamaklı sayı
-         altı piksellik daireye sığmaz, dikey kırılırdı. */
-      const label = String(value);
-      const anchor = cx > right - 18 ? 'end' : cx < left + 14 ? 'start' : 'middle';
-      if (label.length <= 2) {
-        parts.push(txt(cx, cy + 3.5, label, { size: 9, anchor: 'middle', weight: 800, fill: '#fff' }));
-      } else {
-        /* Komşu değerlerin yazıları çakışmasın: sırayla iki yükseklik kullanılır. */
-        parts.push(txt(cx, cy - 10 - levelOf.get(index) * 11, label, { size: 10, anchor, weight: 700, fill: isMarked ? '#c03744' : ACCENT }));
-      }
+    /* Noktalar sayı doğrusundaki (x) yerini korur; yakın değerlerin noktaları üst üste
+       basmasın diye soldan sağa en alçak uygun sıraya yerleşir. Aynı değerdeki noktalar
+       da (sıralamadan dolayı) alt alta dizilir. Çok sıkışık veride noktalar küçültülür
+       ki dizilim başlığın üstüne taşmasın. */
+    const simulateRows = (baseR) => {
+      const spans = [];
+      let maxRow = 0;
+      values.forEach((value, index) => {
+        const r = baseR + (marked.has(index) ? 1 : 0);
+        const x = px(value);
+        let row = 0;
+        while (spans[row] && spans[row].some((o) => Math.abs(x - o.x) < r + o.r + 1)) row += 1;
+        maxRow = Math.max(maxRow, row);
+        (spans[row] = spans[row] || []).push({ x, r });
+      });
+      return maxRow;
+    };
+    const baseR = [6, 5, 4.5, 4].find((candidate) => simulateRows(candidate) <= 3) || 4;
+    const rowH = 2 * baseR + 3;
+    const dotInfo = values.map((value, index) => ({
+      value, index, x: px(value), r: baseR + (marked.has(index) ? 1 : 0), y: 0,
+    }));
+    const rowSpans = [];
+    dotInfo.slice().sort((x, y) => x.x - y.x || x.index - y.index).forEach((dot) => {
+      let row = 0;
+      while (rowSpans[row] && rowSpans[row].some((other) => Math.abs(dot.x - other.x) < dot.r + other.r + 1)) row += 1;
+      dot.y = axisY - 12 - row * rowH;
+      (rowSpans[row] = rowSpans[row] || []).push(dot);
     });
+    const topY = dotInfo.length ? Math.min(...dotInfo.map((dot) => dot.y)) : axisY - 12;
+    /* İşaret çizgileri noktalardan önce çizilir; noktalar çizginin üstünü örter.
+       Etiket eksenin altında durur; böylece değer yazılarının üstüne binmez. */
     if (markX !== null) {
-      parts.push(line(markX, 66, markX, axisY - 8, { stroke: '#c03744', width: 1.4, dash: '4 3' }));
-      parts.push(txt(markX, 58, markLabel, { size: 11, anchor: 'middle', weight: 800, fill: '#c03744', maxWidth: 150 }));
+      const lineTop = Math.max(40, topY - 22);
+      const lineXs = mark === 'mode'
+        ? [...new Set(dotInfo.filter((dot) => marked.has(dot.index)).map((dot) => dot.x))]
+        : [markX];
+      lineXs.forEach((x) => parts.push(line(x, lineTop, x, axisY + 30, { stroke: '#c03744', width: 1.4, dash: '4 3' })));
     }
+    let rangeBarY = null;
     if (mark === 'range') {
       const min = Math.min(...values);
       const high = Math.max(...values);
-      parts.push(line(px(min), 84, px(high), 84, { stroke: GOLD, width: 2 }));
-      parts.push(line(px(min), 78, px(min), 90, { stroke: GOLD, width: 1.4 }));
-      parts.push(line(px(high), 78, px(high), 90, { stroke: GOLD, width: 1.4 }));
-      parts.push(txt((px(min) + px(high)) / 2, 74, 'en büyük − en küçük = ?', { size: 10.5, anchor: 'middle', fill: GOLD, maxWidth: 240 }));
+      rangeBarY = topY - 16;
+      parts.push(line(px(min), rangeBarY, px(high), rangeBarY, { stroke: GOLD, width: 2 }));
+      parts.push(line(px(min), rangeBarY - 6, px(min), rangeBarY + 6, { stroke: GOLD, width: 1.4 }));
+      parts.push(line(px(high), rangeBarY - 6, px(high), rangeBarY + 6, { stroke: GOLD, width: 1.4 }));
+      parts.push(txt((px(min) + px(high)) / 2, rangeBarY - 10, 'en büyük − en küçük = ?', { size: 10.5, anchor: 'middle', fill: GOLD, maxWidth: 240 }));
+    }
+    /* Balona sığmayan etiketler her sütunun en üst noktasına yazılır. Kademe önce
+       soldan sağa üç kademeli dizilişten seçilir; yazı başka yazıya, noktaya ya da
+       başlığa binecekse sıradaki kademeler denenir. */
+    const fitsInside = (dot) => String(dot.value).length <= (dot.r >= 6 ? 2 : 1);
+    const topOfColumn = new Map();
+    dotInfo.forEach((dot) => {
+      const current = topOfColumn.get(dot.value);
+      if (!current || dot.y < current.y) topOfColumn.set(dot.value, dot);
+    });
+    const labelBox = (dot, level) => {
+      const text = String(dot.value);
+      const w = text.length * 10 * 0.66 + 6;
+      const anchor = dot.x > right - 18 ? 'end' : dot.x < left + 14 ? 'start' : 'middle';
+      const cx = anchor === 'end' ? dot.x - w / 2 : anchor === 'start' ? dot.x + w / 2 : dot.x;
+      const y = dot.y - 10 - level * 11;
+      return { x1: cx - w / 2, x2: cx + w / 2, y1: y - 10, y2: y + 2 };
+    };
+    const boxHits = (box, other) => box.x1 < other.x2 && box.x2 > other.x1 && box.y1 < other.y2 && box.y2 > other.y1;
+    const boxHitsDot = (box, dot) => {
+      const cx = Math.max(box.x1, Math.min(box.x2, dot.x));
+      const cy = Math.max(box.y1, Math.min(box.y2, dot.y));
+      return Math.hypot(dot.x - cx, dot.y - cy) < dot.r + 1;
+    };
+    const fixedBoxes = [{ x1: 16, x2: 16 + String(options.title || `${values.length} veri · ${unit || 'sayı doğrusu'}`).length * 7.6, y1: 10, y2: 26 }];
+    if (rangeBarY !== null) fixedBoxes.push({ x1: px(Math.min(...values)), x2: px(Math.max(...values)), y1: rangeBarY - 22, y2: rangeBarY + 8 });
+    const levelByValue = new Map();
+    const placedBoxes = [];
+    [...topOfColumn.values()].sort((x, y) => x.x - y.x).forEach((dot, rank) => {
+      if (fitsInside(dot)) return;
+      const preferred = rank % 3;
+      const order = [preferred, (preferred + 1) % 3, (preferred + 2) % 3];
+      let chosen = preferred; let chosenBox = labelBox(dot, preferred); let bestScore = Infinity;
+      for (const level of order) {
+        const box = labelBox(dot, level);
+        const score = fixedBoxes.filter((o) => boxHits(box, o)).length * 3
+          + placedBoxes.filter((o) => boxHits(box, o)).length * 3
+          + dotInfo.filter((other) => boxHitsDot(box, other)).length;
+        if (score === 0) { chosen = level; chosenBox = box; bestScore = 0; break; }
+        if (score < bestScore) { chosen = level; chosenBox = box; bestScore = score; }
+      }
+      levelByValue.set(dot.value, chosen);
+      placedBoxes.push(chosenBox);
+    });
+    dotInfo.forEach((dot) => {
+      const isMarked = marked.has(dot.index);
+      parts.push(circle(dot.x, dot.y, dot.r, { fill: isMarked ? '#c03744' : ACCENT, stroke: '#fff', width: 1.6 }));
+      /* Değer balonun içine sığmıyorsa üstüne yazılır: dört basamaklı sayı
+         altı piksellik daireye sığmaz, dikey kırılırdı. */
+      const label = String(dot.value);
+      const anchor = dot.x > right - 18 ? 'end' : dot.x < left + 14 ? 'start' : 'middle';
+      if (fitsInside(dot)) {
+        parts.push(txt(dot.x, dot.y + 3.5, label, { size: 9, anchor: 'middle', weight: 800, fill: '#fff' }));
+      } else if (topOfColumn.get(dot.value) === dot) {
+        parts.push(txt(dot.x, dot.y - 10 - levelByValue.get(dot.value) * 11, label, { size: 10, anchor, weight: 700, fill: isMarked ? '#c03744' : ACCENT }));
+      }
+    });
+    if (markX !== null) {
+      const tagX = Math.max(left + 36, Math.min(right - 36, markX));
+      parts.push(txt(tagX, axisY + 44, markLabel, { size: 11, anchor: 'middle', weight: 800, fill: '#c03744', maxWidth: 150 }));
     }
     parts.push(txt(16, 180, options.note || 'Her nokta bir veri.', { size: 10.5, fill: MUTED, maxWidth: 312 }));
     return frame(parts.join(''), `Veri dağılımı: ${values.join(', ')}`);

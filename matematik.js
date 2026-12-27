@@ -581,6 +581,7 @@
     const book = bookOf(week.id);
     if (!book) return;
     currentWeek = week.id;
+    try { const hist = window.history; const loc = window.location; if (hist && typeof hist.replaceState === 'function' && loc && loc.href) { const url = new URL(loc.href); url.searchParams.set('week', String(week.id)); if (!url.searchParams.has('subject')) url.searchParams.set('subject', 'matematik'); hist.replaceState(null, '', url); } } catch (error) { /* adres güncellenemedi */ }
     const list = document.getElementById('mathWeekList');
     if (list) {
       list.querySelectorAll('[data-math-week]').forEach((button) => {
