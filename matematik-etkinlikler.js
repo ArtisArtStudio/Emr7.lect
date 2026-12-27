@@ -77,6 +77,8 @@
       title: stage.title || STAGE_LABEL[section] || 'Etkinlik',
       prompt,
       hint: clampText(item.hint),
+      /* Konuyu örnekle açıklayan anlatıcı: sorudan önce görünür; model cevap değildir. */
+      explain: clampText(item.explain),
       thinking: clampText(item.thinking),
       rubric: (RUBRIC[section] || RUBRIC.learn).slice(),
       reason,

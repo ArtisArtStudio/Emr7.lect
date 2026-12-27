@@ -222,6 +222,7 @@
           ${figureMarkup(activity)}
         </fieldset>
         ${sceneMarkup(activity)}
+        ${activity.explain ? `<div class="math-etkinlik-explain"><p class="math-etkinlik-explain-title">Konuyu hatırlayalım — örnekle</p><p>${rich(activity.explain)}</p></div>` : ''}
         <div class="math-etkinlik-write">
           <textarea id="mathEtkinlikText-${escapeHTML(activity.id)}" rows="3" maxlength="1200"
             aria-label="Cevabın ve kısa gerekçen"

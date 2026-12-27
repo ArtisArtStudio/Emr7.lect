@@ -223,13 +223,19 @@ allActivities.forEach(({ week, activity }) => {
   assert.ok(activity.section && activity.title, `Hafta ${week.id} etkinliğinde bölüm/başlık eksik: ${activity.id}`);
   assert.ok(activity.prompt && activity.prompt.length > 8, `${activity.id} soru kökü eksik.`);
   assert.ok(activity.hint && activity.hint.length > 8, `${activity.id} ipucu eksik.`);
+  /* 10–12. haftalarda her soruda konu örnekle açıklanır: görünür anlatıcı zorunlu.
+     13–15. haftalara anlatıcı eklenmesi sonraki adım olarak planlıdır. */
+  if ([10, 11, 12].includes(Number(week.id))) {
+    assert.ok(activity.explain && activity.explain.length >= 60,
+      `${activity.id} sorusunda konuyu örnekle açıklayan anlatıcı yok ya da zayıf.`);
+  }
   assert.ok(activity.thinking && activity.thinking.length > 3, `${activity.id} model cevap (değerlendirme için) eksik.`);
   assert.ok(activity.minChars >= 40, `${activity.id} açıklama alt sınırı çok düşük.`);
   assert.ok(Array.isArray(activity.rubric) && activity.rubric.length >= 2, `${activity.id} ölçüt listesi eksik.`);
   assert.ok(!activity.options, `${activity.id} çoktan seçmeli seçenek taşımamalı; etkinlik = yazılı soru.`);
   assert.ok(!('correct' in activity), `${activity.id} doğru şık saklamamalı; cevap anahtarı gösterilmez.`);
   // Öğrenciye gösterilen metinlerde dizgi hatası ve sayfa atfı olmamalı.
-  [activity.prompt, activity.hint, ...activity.rubric].forEach((text) => {
+  [activity.prompt, activity.hint, ...(activity.explain ? [activity.explain] : []), ...activity.rubric].forEach((text) => {
     assert.equal(M.lint(text).length, 0, `${activity.id} dizgi hatası: ${text.slice(0, 50)}`);
     assert.ok(!/\bs\.\s?\d/.test(text), `${activity.id} sayfa atfı içeriyor.`);
     assert.ok(!/ders kitab[ıi]/i.test(text), `${activity.id} kitap atfı içeriyor.`);
@@ -401,6 +407,7 @@ const feedbackLines = (etkinlikMotoru.match(/feedback[^\n]*/g) || []).filter((li
 assert.ok(feedbackLines.every((line) => !/kural/i.test(line)),
   'Etkinlik geri bildirimi kural ezberi istememeli.');
 assert.ok(/REASON_FEEDBACK/.test(etkinlikMotoru), 'Gerekçe isteği soru türüne göre yazılmalı.');
+assert.ok(/math-etkinlik-explain/.test(etkinlikMotoru), 'Etkinlik kartında görünür konu anlatıcısı olmalı.');
 const reasonTypes = new Set(['karar', 'gerekce', 'islem', 'sonuc']);
 const everyActivity = [];
 for (let week = 1; week <= 15; week += 1) everyActivity.push(...ACT.forWeek(week));

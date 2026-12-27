@@ -688,7 +688,32 @@
   }
 
   /* --- 30. Ölçekli kap: mililitre --- */
-  function beaker() {
+  function beaker(options = {}) {
+    /* Soruya özel iki seviye: ilk ve son seviye metindeki sayılarla aynı çizilir;
+       dönüşüm kimlikleri basılmaz, fark öğrencinin işidir. */
+    const seviye1 = Number(options.seviye1);
+    const seviye2 = Number(options.seviye2);
+    if (Number.isFinite(seviye1) && Number.isFinite(seviye2) && seviye2 > seviye1) {
+      const birim = options.birim || 'mL';
+      const ust = Math.max(50, Math.ceil(seviye2 / 50) * 50);
+      const yFor = (v) => 154 - (v / ust) * 100;
+      const parts = [txt(16, 24, options.title || 'Dereceli kap: iki seviye', { size: 12, weight: 700, fill: GOLD })];
+      parts.push(rect(60, 44, 80, 110, { fill: '#fffdf6', stroke: '#c9b98a', width: 1.5, rx: 8 }));
+      const y1 = yFor(seviye1);
+      parts.push(rect(62, y1, 76, 154 - y1, { fill: '#cfe3f5', stroke: 'none' }));
+      for (let i = 0; i <= 5; i += 1) {
+        const v = (ust / 5) * i;
+        const y = yFor(v);
+        parts.push(line(126, y, 140, y, { stroke: '#c9b98a', width: 1 }));
+        parts.push(txt(146, y + 4, `${Math.round(v)} ${birim}`, { size: 9, fill: MUTED }));
+      }
+      const y2 = yFor(seviye2);
+      parts.push(line(60, y2, 140, y2, { stroke: GOLD, width: 1.6, dash: '5 3' }));
+      parts.push(txt(198, y1 + 4, `ilk seviye ${seviye1} ${birim}`, { size: 10.5, fill: ACCENT, maxWidth: 136 }));
+      parts.push(txt(198, y2 - 6, `son seviye ${seviye2} ${birim}`, { size: 10.5, weight: 700, fill: '#8a6d1a', maxWidth: 136 }));
+      parts.push(txt(16, 176, options.note || 'İki seviye arasındaki farka dikkat et.', { size: 10.5, fill: MUTED }));
+      return frame(parts.join(''), `Dereceli kap: ${seviye1} ${birim} ve ${seviye2} ${birim} seviyeleri`);
+    }
     const parts = [txt(16, 24, 'Mililitre: litrenin binde biri', { size: 12, weight: 700, fill: GOLD })];
     parts.push(rect(60, 44, 80, 110, { fill: '#fffdf6', stroke: '#c9b98a', width: 1.5, rx: 8 }));
     parts.push(rect(62, 104, 76, 48, { fill: '#fbf0cf', stroke: 'none' }));
@@ -1326,7 +1351,8 @@
     const dx = s * 0.46;
     const dy = s * 0.28;
     const unitSize = s / edge;
-    const parts = [txt(16, 24, `Ayrıtı ${edge} ${unit} olan küp`, { size: 12, weight: 700, fill: ACCENT })];
+    const gizli = !!options.gizli;
+    const parts = [txt(16, 24, gizli ? 'Küp: ayrıtı ?' : `Ayrıtı ${edge} ${unit} olan küp`, { size: 12, weight: 700, fill: ACCENT })];
     parts.push(poly([[x0, y0 - s], [x0 + s, y0 - s], [x0 + s + dx, y0 - s - dy], [x0 + dx, y0 - s - dy]], { fill: '#ded5fb', stroke: ACCENT }));
     parts.push(poly([[x0 + s, y0], [x0 + s + dx, y0 - dy], [x0 + s + dx, y0 - s - dy], [x0 + s, y0 - s]], { fill: '#f2eefe', stroke: ACCENT }));
     parts.push(poly([[x0, y0], [x0 + s, y0], [x0 + s, y0 - s], [x0, y0 - s]], { fill: SOFT, stroke: ACCENT }));
@@ -1334,18 +1360,18 @@
     parts.push(line(x0, y0 + 12, x0 + s, y0 + 12, { stroke: MUTED, width: 1 }));
     parts.push(line(x0, y0 + 6, x0, y0 + 18, { stroke: MUTED, width: 1 }));
     parts.push(line(x0 + s, y0 + 6, x0 + s, y0 + 18, { stroke: MUTED, width: 1 }));
-    parts.push(txt(x0 + s / 2, y0 + 30, `${edge} ${unit}`, { size: 11.5, anchor: 'middle', weight: 800, fill: ACCENT }));
+    parts.push(txt(x0 + s / 2, y0 + 30, gizli ? '?' : `${edge} ${unit}`, { size: 11.5, anchor: 'middle', weight: 800, fill: ACCENT }));
     /* Sol alt köşede birim küp: hacim birimi görünür. */
     parts.push(poly([[x0, y0 - unitSize], [x0 + unitSize, y0 - unitSize], [x0 + unitSize + unitSize * 0.46, y0 - unitSize - unitSize * 0.28], [x0 + unitSize * 0.46, y0 - unitSize - unitSize * 0.28]], { fill: '#ffe3a3', stroke: GOLD }));
     parts.push(poly([[x0 + unitSize, y0], [x0 + unitSize + unitSize * 0.46, y0 - unitSize * 0.28], [x0 + unitSize + unitSize * 0.46, y0 - unitSize - unitSize * 0.28], [x0 + unitSize, y0 - unitSize]], { fill: '#ffd983', stroke: GOLD }));
     parts.push(rect(x0, y0 - unitSize, unitSize, unitSize, { fill: '#ffd983', stroke: GOLD, width: 1.4 }));
-    parts.push(txt(x0 + s + dx + 8, y0 - s / 2 + 6, `${edge} ${unit}`, { size: 11, fill: ACCENT, maxWidth: 56 }));
+    parts.push(txt(x0 + s + dx + 8, y0 - s / 2 + 6, gizli ? '?' : `${edge} ${unit}`, { size: 11, fill: ACCENT, maxWidth: 56 }));
     parts.push(txt(x0 + s + dx + 8, y0 - s - dy + 4, 'üst yüz', { size: 9.5, fill: MUTED, maxWidth: 60 }));
     parts.push(txt(236, 96, 'Sarı küp 1 dm³', { size: 10.5, weight: 700, fill: GOLD, maxWidth: 100 }));
     parts.push(txt(236, 116, '1 dm³ = 1 L', { size: 10.5, fill: GOLD, maxWidth: 100 }));
     parts.push(txt(236, 142, 'Hacim ? dm³', { size: 11, weight: 800, fill: ACCENT, maxWidth: 100 }));
     parts.push(txt(236, 162, 'Kaç litre?', { size: 11, weight: 800, fill: ACCENT, maxWidth: 100 }));
-    return frame(parts.join(''), `Bir kenarı ${edge} ${unit} olan küp ve 1 dm³ birim küp`);
+    return frame(parts.join(''), gizli ? 'Küp ve 1 dm³ birim küp' : `Bir kenarı ${edge} ${unit} olan küp ve 1 dm³ birim küp`);
   }
 
   /* --- 45. Düzensiz küp yığını: izometri + üç renkli izdüşüm --- */
@@ -1819,7 +1845,7 @@
     const geo = renkliKutu(170, 152, a * scale, c * scale, b * scale, {});
     const { x, y, w, h, dx, dy } = geo;
     const parts = [geo.parts];
-    const etiket = (value) => `${value} ${birim}`;
+    const etiket = (value) => (options.gizli ? '?' : `${value} ${birim}`);
     if (tur === 'kup') {
       parts.push(txt(x + w / 2, y + 16, options.gizli ? 'a = ?' : etiket(a),
         { size: 11, anchor: 'middle', weight: 700, fill: MUTED, maxWidth: w + 20 }));
@@ -1833,7 +1859,7 @@
     }
     const ad = options.ad || (tur === 'kup' ? 'Küp' : tur === 'kare' ? 'Kare prizma' : 'Dikdörtgenler prizması');
     parts.push(txt(170, 182, ad, { size: 11, anchor: 'middle', weight: 800, maxWidth: 300 }));
-    return frame(parts.join(''), `${ad}, ayrıtları ${a}, ${c}, ${b} ${birim}`);
+    return frame(parts.join(''), options.gizli ? ad : `${ad}, ayrıtları ${a}, ${c}, ${b} ${birim}`);
   }
 
   /* İki cisim yan yana: ölçüler kenarlarda yazar, hangi ayrıt olduğu şaşmaz. */
