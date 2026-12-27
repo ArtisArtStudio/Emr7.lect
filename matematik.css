@@ -16,7 +16,7 @@
 .math-progress-text{font-size:13px;color:#d9e3f1;white-space:nowrap}
 
 .math-layout{display:grid;grid-template-columns:290px 1fr;gap:22px;margin-top:22px;align-items:start}
-.math-nav{padding:17px;position:sticky;top:14px}
+.math-nav{padding:17px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .math-nav h2{font-size:15px;margin:0 0 10px}
 .math-nav-note{font-size:12px;color:var(--muted);margin:0 0 12px}
 .math-theme{margin-bottom:14px}
