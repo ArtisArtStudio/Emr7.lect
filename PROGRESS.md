@@ -49,7 +49,7 @@ Bu dosya oturumlar arasında devir notu olarak tutulur. Her önemli değişiklik
 
 ### Ders kitabı kaynağı
 
-- Dosyalar: `google_drive/matematik-7-1/matematik7-1_compressed_5.pdf` (kitap s. 121–150) ve `…_compressed_6.pdf` (s. 151–180). Hacim bölümü s. 134–156. Bu klasör git'te değildir.
+- Dosyalar: `kaynak/matematik-7-1/matematik7-1_compressed_5.pdf` (kitap s. 121–150) ve `kaynak/matematik-7-1/matematik7-1_compressed_6.pdf` (s. 151–180). Hacim bölümü s. 134–156. Dosyalar GitHub reposunda; repo herkese açık olduğu için GitHub Pages üzerinden de erişilebilir (kullanıcı kararı).
 - Orijinal yükleme yolu: `/tmp/arena-coding-uploads/` (oturumlar arasında kalıcı olmayabilir).
 - Google Drive'da `matematik7-1` araması sonuç vermedi.
 - Kitabın hacim bölümünden alınan soru tipleri: eş nesnelerle hacim, katman yöntemi, kesilmiş prizma, ayrıt değişimi (D/Y), m³–litre, birim merdiveni, dereceli kapla cisim hacmi, sebze yatağı, akvaryumda kum, diş fırçalama israfı, PROBLEM 1–4 (konteyner, takı kutusu, akvaryum, olimpik havuz).

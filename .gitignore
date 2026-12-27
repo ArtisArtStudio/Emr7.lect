@@ -30,6 +30,9 @@ google_drive/
 planunzip/
 illustrations/
 *.pdf
+# Ders kitabı kaynak PDF'leri (kullanıcı kararıyla izlenir).
+!kaynak/
+!kaynak/**/*.pdf
 *.xlsx
 *.zip
 turkce_extracted.txt
