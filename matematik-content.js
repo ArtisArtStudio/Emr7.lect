@@ -753,6 +753,12 @@
           '$360 = 40 \\cdot h$.',
           '$h = 360 \\div 40 = 9$.',
         ], '$9$ cm'),
+        example('Günlük hayat: su deposu', [
+          'Dikdörtgenler prizması biçiminde bir su deposunun ayrıtları $2$ m, $1{,}5$ m ve $1$ m.',
+          'Hacmi bulmak için: $V = 2 \\cdot 1{,}5 \\cdot 1 = 3\\ \\mathrm{m}^3$.',
+          'Litreye çevirmek için $1\\ \\mathrm{m}^3 = 1000$ L kullanılır: $3 \\cdot 1000 = 3000$ L.',
+          'Üst yüzü açık depoda kaplanacak yüzeyler: taban $2 \\cdot 1{,}5 = 3\\ \\mathrm{m}^2$, iki uzun yan $2 \\cdot (2 \\cdot 1) = 4\\ \\mathrm{m}^2$, iki kısa yan $2 \\cdot (1{,}5 \\cdot 1) = 3\\ \\mathrm{m}^2$. Toplam $10\\ \\mathrm{m}^2$.',
+        ], '$3000$ L su alır; kaplanacak yüzey $10\\ \\mathrm{m}^2$.'),
       ],
       points: [
         'Hacim birimleri arasında her adımda $1000$ kat fark vardır.',
